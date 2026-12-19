@@ -1,5 +1,7 @@
 package io.github.aureon.aureonpedidos.model;
 
+import io.github.aureon.aureonpedidos.controller.dto.DadosPagamentoDTO;
+import io.github.aureon.aureonpedidos.controller.dto.ItemPedidoDTO;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,6 +9,7 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "pedidos")
@@ -42,4 +45,11 @@ public class Pedidos {
 
     @Column(name = "url_nf")
     private String urlNotaFiscal;
+
+    //Indica que não é um campo do banco
+    @Transient
+    private DadosPagamento dadosPagamento;
+
+    @OneToMany(mappedBy = "pedidos")
+    private List<ItemPedido> itens;
 }
